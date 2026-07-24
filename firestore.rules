@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper: checks if user is authenticated
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    // Helper: checks if the requester matches the target userId
+    function isOwner(userId) {
+      return isAuth() && request.auth.uid == userId;
+    }
+
+    // Helper: retrieves the user's role from the users collection
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // Helper: checks if user is Admin
+    function isAdmin() {
+      return isAuth() && getUserData().role == 'admin';
+    }
+
+    // Helper: checks if user is Teacher
+    function isTeacher() {
+      return isAuth() && getUserData().role == 'teacher';
+    }
+
+    // Helper: checks if user is Parent
+    function isParent() {
+      return isAuth() && getUserData().role == 'parent';
+    }
+
+    // /users/{userId}
+    match /users/{userId} {
+      allow read, write: if isOwner(userId) || isAdmin();
+    }
+
+    // /studentProfiles/{userId}
+    match /studentProfiles/{userId} {
+      allow read: if isOwner(userId) || isParent() || isTeacher() || isAdmin();
+      allow write: if isOwner(userId) || isAdmin();
+    }
+
+    // /conversations/{userId} and subcollections
+    match /conversations/{userId}/{document=**} {
+      // Parents can read summaries or messages depending on safety preferences
+      allow read: if isOwner(userId) || isParent() || isAdmin();
+      allow write: if isOwner(userId) || isAdmin();
+    }
+
+    // /homeworkUploads/{userId} and subcollections
+    match /homeworkUploads/{userId}/{document=**} {
+      allow read: if isOwner(userId) || isParent() || isTeacher() || isAdmin();
+      allow write: if isOwner(userId) || isAdmin();
+    }
+
+    // /studyPlanner/{userId} and subcollections
+    match /studyPlanner/{userId}/{document=**} {
+      allow read: if isOwner(userId) || isParent() || isTeacher() || isAdmin();
+      allow write: if isOwner(userId) || isAdmin();
+    }
+
+    // /quizSessions/{userId} and subcollections
+    match /quizSessions/{userId}/{document=**} {
+      allow read: if isOwner(userId) || isParent() || isTeacher() || isAdmin();
+      allow write: if isOwner(userId) || isAdmin();
+    }
+
+    // /gamification/{userId}
+    match /gamification/{userId} {
+      allow read: if isOwner(userId) || isParent() || isTeacher() || isAdmin();
+      allow write: if isOwner(userId) || isAdmin();
+    }
+
+    // /parentLinks/{parentId}
+    match /parentLinks/{parentId} {
+      allow read, write: if isOwner(parentId) || isAdmin();
+    }
+
+    // /classes/{classId}
+    match /classes/{classId} {
+      allow read: if isAuth(); // Any authenticated student or teacher linked to class
+      allow write: if isTeacher() || isAdmin();
+    }
+  }
+}

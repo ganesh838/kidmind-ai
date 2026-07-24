@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KidMind AI — AI-Powered Child Learning Assistant Platform
+
+KidMind AI is a production-ready, highly interactive EdTech platform built for Students, Parents, Teachers, and School Admins. It integrates AI-powered personalized tutoring, handwriting OCR scanners, interactive study planners, dynamic quizzes, and robust gamification engines (streaks, XP, 25+ badges collections) in a safe, child-filtered ecosystem.
+
+---
+
+## Key Tech Stack Features
+
+* **Frontend**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Framer Motion, shacdn-styled custom layouts, Zustand.
+* **Backend**: Firebase Auth, Firestore Database, Firebase Storage.
+* **AI Layer**: Anthropic Claude 3.5 Sonnet, OpenAI GPT-4o, Google Gemini 1.5, Groq (Llama 3).
+* **Additional Services**: Tesseract.js (browser handwriting OCR), Web Speech Synthesis (read-aloud), Canvas-Confetti (celebratory unlocks).
+
+---
 
 ## Getting Started
 
-First, run the development server:
+Follow these instructions to run the project locally on your system:
 
+### 1. Prerequisite Installations
+
+Ensure you have Node.js (version 26+ is installed in the active environment) and npm active:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+node --version
+npm --version
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Set Up Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Rename `.env.example` to `.env.local` and configure your API credentials:
+```bash
+# Firebase Client Credentials
+NEXT_PUBLIC_FIREBASE_API_KEY=your_firebase_api_key_here
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project_id.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project_id.appspot.com
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
+NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# AI API Keys
+ANTHROPIC_API_KEY=your_anthropic_api_key_here
+OPENAI_API_KEY=your_openai_api_key_here
+GOOGLE_GEMINI_API_KEY=your_google_gemini_api_key_here
+GROQ_API_KEY=your_groq_api_key_here
+```
 
-## Learn More
+*Note: Fully featured local mocks are integrated! If `.env.local` keys are missing or empty, KidMind AI will gracefully launch its simulated model engines, allowing 100% offline functionality and seamless testing.*
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Run Development Server
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To start the local Next.js development server:
+```bash
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the beautiful EdTech startup experience!
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Database Schemas & Collections
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* `/users/{userId}`: Accounts metadata, roles configurations.
+* `/studentProfiles/{userId}`: Grade, school boards, streaks, badges earned, active milestones logs.
+* `/conversations/{userId}/messages/{messageId}`: Historical chat messages grouped per subject.
+* `/homeworkUploads/{userId}/submissions/{subId}`: Base64 scanned worksheets, OCR transcript, solved step-by-steps.
+* `/studyPlanner/{userId}/tasks/{taskId}`: Planner checklists, time slots, completion values.
+* `/quizSessions/{userId}/sessions/{sessionId}`: Quiz accuracy percentage logs, elapsed timers.
+
+---
+
+## Child Safety System
+
+All user queries and AI outputs run through a server-side safety interceptor (`lib/ai/safetyFilter.ts`) that:
+1. Evaluates texts against strict regex filters for profanity, self-harm, mature content, or cyberbullying.
+2. If triggered, blocks the query and returns a gentle, positive redirect response steering students back to cool school topics (Math, Science, Space).
+3. Strips markdown bolding and emojis dynamically to read clean text through browser speakers.

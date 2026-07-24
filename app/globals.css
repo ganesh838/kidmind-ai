@@ -1,26 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap');
 @import "tailwindcss";
 
+@theme {
+  /* Playful, elegant EdTech color scheme */
+  --color-primary-blue: #4FC3F7;
+  --color-primary-purple: #AB47BC;
+  --color-accent-yellow: #FFD54F;
+  --color-accent-orange: #FF7043;
+  
+  --color-success: #66BB6A;
+  --color-warning: #FFD54F;
+  --color-error: #EF5350;
+
+  /* Typography for KidMind */
+  --font-display: "Fredoka", "Nunito", system-ui, sans-serif;
+  --font-sans: "Nunito", system-ui, sans-serif;
+
+  /* Rounded corners for child-friendly look */
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --card-bg: #FFFFFF;
+  --card-border: #E2E8F0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: #0D1117;
+  --foreground: #F8FAFC;
+  --card-bg: #161B22;
+  --card-border: #30363D;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom fun scrollbar for kids */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #AB47BC33;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #AB47BC66;
+}
+
+/* Animations helpers */
+@keyframes pulseStreak {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(255, 112, 67, 0.4)); }
+  50% { transform: scale(1.1); filter: drop-shadow(0 0 8px rgba(255, 112, 67, 0.8)); }
+}
+
+.animate-streak-fire {
+  animation: pulseStreak 1.5s infinite ease-in-out;
 }
