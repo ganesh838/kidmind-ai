@@ -54,6 +54,7 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser to view the beautiful EdTech startup experience!
+http://192.168.43.254:3000.
 
 ---
 
